@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="580.0" prefWidth="926.0" styleClass="root-pane" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/22" fx:controller="com.luisgomezsystems.analizador.MainController">
+
+    <top>
+        <VBox spacing="10.0" styleClass="header-box">
+            <padding>
+                <Insets bottom="18" left="28" right="28" top="22" />
+            </padding>
+            <Label styleClass="title-label" text="Analizador Sintáctico " />
+            <Label styleClass="subtitle-label" text="Interfaz moderna en JavaFX para validar expresiones aritméticas con gramática libre de contexto." />
+        </VBox>
+    </top>
+
+    <center>
+        <HBox alignment="TOP_CENTER" spacing="20.0">
+            <padding>
+                <Insets bottom="24" left="24" right="24" top="20" />
+            </padding>
+
+            <VBox prefWidth="380" spacing="16.0" styleClass="card-left">
+                <Label styleClass="section-title" text="Entrada" />
+                <Label styleClass="helper-label" text="Escribe una expresión válida o usa los ejemplos rápidos." />
+
+                <TextField fx:id="txtEntrada" promptText="Ejemplo: (a+b)*c" styleClass="input-field" />
+
+                <HBox spacing="10">
+                    <Button onAction="#analizar" styleClass="btn-primary" text="Analizar" />
+                    <Button onAction="#limpiar" styleClass="btn-secondary" text="Limpiar" />
+                </HBox>
+
+                <Label styleClass="section-title" text="Ejemplos rápidos" />
+                <HBox spacing="10">
+                    <Button onAction="#cargarEjemplo1" styleClass="btn-chip" text="a+b*c" />
+                    <Button onAction="#cargarEjemplo2" styleClass="btn-chip" text="(a+b)*c" />
+                    <Button onAction="#cargarEjemplo3" styleClass="btn-chip" text="a+*b" />
+                </HBox>
+
+                <Label styleClass="section-title" text="Estado" />
+                <Label fx:id="lblEstado" styleClass="estado-base" text="SIN EVALUAR" />
+
+                <Label styleClass="section-title" text="Resultado" />
+                <Label fx:id="lblResultado" styleClass="result-label" text="Esperando análisis..." wrapText="true" />
+
+                <Region prefHeight="10" />
+                <Label styleClass="section-title" text="Gramática" />
+                <Label styleClass="grammar-label" text="E → T E'&#10;E' → + T E' | ε&#10;T → F T'&#10;T' → * F T' | ε&#10;F → ( E ) | id" />
+            </VBox>
+
+            <VBox spacing="14.0" styleClass="card-right" HBox.hgrow="ALWAYS">
+                <Label styleClass="section-title" text="Detalle del análisis" />
+                <Label styleClass="helper-label" text="Aquí se mostrará el procedimiento paso por paso del parser predictivo." />
+                <TextArea fx:id="txtDetalle" editable="false" styleClass="detail-area" text="Aquí aparecerá el procedimiento paso por paso del análisis LL(1)." wrapText="true" VBox.vgrow="ALWAYS" />
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
